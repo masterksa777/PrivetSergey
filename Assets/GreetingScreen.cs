@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public static class GreetingScreen
@@ -6,11 +8,52 @@ public static class GreetingScreen
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void ShowOnStartup()
     {
+        if (SceneManager.GetActiveScene().name != "SampleScene")
+            return;
+
         var greeting = GameObject.Find("Canvas/Greeting");
         if (greeting == null)
             Create();
         else
+        {
             AddBackground(greeting.transform.parent);
+            AddPowerButton(greeting.transform.parent);
+        }
+
+        if (Object.FindObjectOfType<EventSystem>() == null)
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+
+        var powerButton = GameObject.Find("Canvas/PowerButton");
+        if (powerButton != null)
+            powerButton.GetComponent<Button>().onClick.AddListener(OpenMainScene);
+    }
+
+    private static void OpenMainScene()
+    {
+        SceneManager.LoadScene("MainScene");
+    }
+
+    private static void AddPowerButton(Transform canvas)
+    {
+        if (!canvas.TryGetComponent<GraphicRaycaster>(out _))
+            canvas.gameObject.AddComponent<GraphicRaycaster>();
+        if (canvas.Find("PowerButton") != null)
+            return;
+
+        var texture = Resources.Load<Texture2D>("Button_power");
+        if (texture == null)
+        {
+            Debug.LogWarning("Не найдена кнопка Button_power в Resources.");
+            return;
+        }
+
+        var icon = new GameObject("PowerButton", typeof(RawImage)).GetComponent<RawImage>();
+        icon.transform.SetParent(canvas, false);
+        icon.texture = texture;
+        // Квадрат вокруг круглой кнопки в исходном PNG размером 2500 × 3125.
+        icon.uvRect = new Rect(125f / 2500f, 580f / 3125f, 2264f / 2500f, 2264f / 3125f);
+        icon.gameObject.AddComponent<Button>().targetGraphic = icon;
+        icon.gameObject.AddComponent<PowerButtonLayout>();
     }
 
     private static void AddBackground(Transform canvas)
@@ -67,6 +110,7 @@ public static class GreetingScreen
         greeting.raycastTarget = false;
         var shadow = greeting.gameObject.AddComponent<Shadow>();
         shadow.effectDistance = new Vector2(2, -3);
+        AddPowerButton(root.transform);
         return root;
     }
 }
