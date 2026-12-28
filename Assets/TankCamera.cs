@@ -11,6 +11,19 @@ public sealed class TankCamera : MonoBehaviour
         LateUpdate();
     }
 
+    private void Update()
+    {
+        if (Application.isPlaying && Input.GetMouseButtonDown(0))
+            HandlePress(Input.mousePosition);
+    }
+
+    private void HandlePress(Vector3 screenPosition)
+    {
+        Ray ray = view.ScreenPointToRay(screenPosition);
+        if (Physics.Raycast(ray, out RaycastHit hit))
+            hit.collider.GetComponentInParent<TankTurret>()?.ToggleRotation();
+    }
+
     private void LateUpdate()
     {
         // В узком окне смотрим сверху вдоль линии между танками.
