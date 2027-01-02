@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e220475a07de24482bedd4fff1b9d5a5, type: 3}
+  m_Name: LightCannon
+  m_EditorClassIdentifier: 
+  id: 0
+  sheetKey: "\u041B\u0421\u041F"
+  displayName: "\u041B\u0451\u0433\u043A\u0430\u044F \u0441\u0442\u0430\u0446\u0438\u043E\u043D\u0430\u0440\u043D\u0430\u044F
+    \u043F\u0443\u0448\u043A\u0430"
+  category: 0
+  levels:
+  - MaxHealth: 250
+    Armor: 20
+    Damage: 150
+    SpeedCellsPerSecond: 0
+    HullDegreesPerSecond: 0
+    WeaponDegreesPerSecond: 180
+    MagazineSize: 3
+    ShotIntervalSeconds: 1
+    ReloadSeconds: 3
+    ProjectileCellsPerSecond: 4
+    FireRange: 4
+    DetectionRange: 5
+    SpreadDegrees: 3
+    UndershootPercent: 20
+    FragmentRadius: 1
+    FragmentDamagePercent: 50
+    ProductionEnergy: 10
+    ProductionSeconds: 1
+  - MaxHealth: 300
+    Armor: 20
+    Damage: 170
+    SpeedCellsPerSecond: 0
+    HullDegreesPerSecond: 0
+    WeaponDegreesPerSecond: 180
+    MagazineSize: 3
+    ShotIntervalSeconds: 0.9
+    ReloadSeconds: 3
+    ProjectileCellsPerSecond: 4
+    FireRange: 4
+    DetectionRange: 5
+    SpreadDegrees: 3
+    UndershootPercent: 17
+    FragmentRadius: 1
+    FragmentDamagePercent: 50
+    ProductionEnergy: 10
+    ProductionSeconds: 1
+  - MaxHealth: 350
+    Armor: 20
+    Damage: 190
+    SpeedCellsPerSecond: 0
+    HullDegreesPerSecond: 0
+    WeaponDegreesPerSecond: 180
+    MagazineSize: 3
+    ShotIntervalSeconds: 0.8
+    ReloadSeconds: 3
+    ProjectileCellsPerSecond: 4
+    FireRange: 5
+    DetectionRange: 5
+    SpreadDegrees: 2
+    UndershootPercent: 14
+    FragmentRadius: 1
+    FragmentDamagePercent: 50
+    ProductionEnergy: 10
+    ProductionSeconds: 1
+  - MaxHealth: 400
+    Armor: 20
+    Damage: 210
+    SpeedCellsPerSecond: 0
+    HullDegreesPerSecond: 0
+    WeaponDegreesPerSecond: 180
+    MagazineSize: 3
+    ShotIntervalSeconds: 0.7
+    ReloadSeconds: 3
+    ProjectileCellsPerSecond: 4
+    FireRange: 5
+    DetectionRange: 5
+    SpreadDegrees: 2
+    UndershootPercent: 11
+    FragmentRadius: 1
+    FragmentDamagePercent: 50
+    ProductionEnergy: 10
+    ProductionSeconds: 1
+  - MaxHealth: 450
+    Armor: 20
+    Damage: 230
+    SpeedCellsPerSecond: 0
+    HullDegreesPerSecond: 0
+    WeaponDegreesPerSecond: 180
+    MagazineSize: 3
+    ShotIntervalSeconds: 0.6
+    ReloadSeconds: 3
+    ProjectileCellsPerSecond: 4
+    FireRange: 6
+    DetectionRange: 5
+    SpreadDegrees: 1.5
+    UndershootPercent: 8
+    FragmentRadius: 1
+    FragmentDamagePercent: 50
+    ProductionEnergy: 10
+    ProductionSeconds: 1
+  upgrades:
+  - Energy: 10
+    Seconds: 5
+  - Energy: 50
+    Seconds: 10
+  - Energy: 70
+    Seconds: 20
+  - Energy: 100
+    Seconds: 30

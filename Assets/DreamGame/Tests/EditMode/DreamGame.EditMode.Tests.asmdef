@@ -1,6 +1,6 @@
 {
     "name": "DreamGame.EditMode.Tests",
-    "references": ["UnityEngine.UI"],
+    "references": ["DreamGame.Runtime"],
     "includePlatforms": ["Editor"],
     "optionalUnityReferences": ["TestAssemblies"]
 }
