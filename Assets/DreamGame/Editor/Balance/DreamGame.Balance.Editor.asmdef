@@ -1,0 +1,5 @@
+{
+    "name": "DreamGame.Balance.Editor",
+    "references": ["DreamGame.Runtime"],
+    "includePlatforms": ["Editor"]
+}

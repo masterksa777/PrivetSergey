@@ -1,6 +1,6 @@
 {
     "name": "DreamGame.EditMode.Tests",
-    "references": ["DreamGame.Runtime"],
+    "references": ["DreamGame.Runtime", "DreamGame.Balance.Editor"],
     "includePlatforms": ["Editor"],
     "optionalUnityReferences": ["TestAssemblies"]
 }

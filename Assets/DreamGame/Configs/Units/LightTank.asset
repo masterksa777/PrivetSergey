@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 1
   sheetKey: "\u041B\u0422"
-  displayName: "\u041B\u0451\u0433\u043A\u0438\u0439 \u0442\u0430\u043D\u043A"
+  displayName: "\u041B\u0435\u0433\u043A\u0438\u0439 \u0442\u0430\u043D\u043A"
   category: 1
   levels:
   - MaxHealth: 250
